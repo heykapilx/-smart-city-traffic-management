@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart City Traffic Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Graph + Priority Queue + Shortest Path</p>
+        <h1>Smart City Traffic Management System</h1>
+      </div>
+      <div class="mode-chip" id="modeChip">Normal routing</div>
+    </header>
+
+    <section class="dashboard">
+      <form class="control-panel" id="routingForm">
+        <div class="panel-heading">
+          <span class="panel-icon">SC</span>
+          <h2>Route Controls</h2>
+        </div>
+
+        <label for="sourceSelect">
+          Source junction
+          <select id="sourceSelect" name="source"></select>
+        </label>
+
+        <label for="destinationSelect">
+          Destination junction
+          <select id="destinationSelect" name="destination"></select>
+        </label>
+
+        <label for="roadSelect">
+          Congested road
+          <select id="roadSelect" name="road"></select>
+        </label>
+
+        <label for="congestionSelect">
+          Congestion level
+          <select id="congestionSelect" name="congestion">
+            <option value="none">No congestion</option>
+            <option value="moderate">Moderate traffic</option>
+            <option value="heavy">Heavy traffic</option>
+            <option value="blocked">Near blocked</option>
+          </select>
+        </label>
+
+        <div class="button-row">
+          <button class="primary-button" type="submit">
+            Calculate
+          </button>
+          <button class="danger-button" type="button" id="emergencyButton" aria-pressed="false">
+            Emergency
+          </button>
+        </div>
+
+        <div class="preset-row" aria-label="Scenario presets">
+          <button type="button" data-scenario="normal">Normal</button>
+          <button type="button" data-scenario="congested">Congested</button>
+          <button type="button" data-scenario="emergency">Emergency</button>
+        </div>
+      </form>
+
+      <section class="map-panel" aria-label="Road network graph">
+        <div class="map-toolbar">
+          <div>
+            <h2>City Road Graph</h2>
+            <p id="routeSummary">Select junctions to calculate a route.</p>
+          </div>
+          <div class="legend">
+            <span><i class="legend-road"></i> road</span>
+            <span><i class="legend-route"></i> route</span>
+            <span><i class="legend-priority"></i> priority</span>
+          </div>
+        </div>
+
+        <div class="graph-stage">
+          <svg id="cityGraph" viewBox="0 0 760 480" role="img" aria-labelledby="graphTitle graphDesc">
+            <title id="graphTitle">Weighted road graph</title>
+            <desc id="graphDesc">Road network with highlighted shortest path and signal priority status.</desc>
+          </svg>
+        </div>
+      </section>
+    </section>
+
+    <section class="output-grid" aria-label="Routing result">
+      <article class="result-panel">
+        <h2>Final Route</h2>
+        <p class="route-path" id="pathOutput">-</p>
+        <dl class="metrics">
+          <div>
+            <dt>Total cost</dt>
+            <dd id="costOutput">-</dd>
+          </div>
+          <div>
+            <dt>Roads checked</dt>
+            <dd id="visitedOutput">-</dd>
+          </div>
+          <div>
+            <dt>Signal mode</dt>
+            <dd id="signalOutput">Standard</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="status-panel">
+        <h2>Signal Status</h2>
+        <ol id="signalList"></ol>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
